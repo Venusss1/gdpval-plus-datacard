@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDPval-Plus OTS Product Factsheet</title>
+<style>
+  :root{
+    --accent:#B0651C;
+    --accent-soft:#FBF3E9;
+    --accent-line:#EAD7C1;
+    --ink:#14283F;
+    --muted:#58697A;
+    --rule:#D8DFE7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:#E9ECF0;
+    font-family:"Avenir Next","Avenir",-apple-system,"PingFang SC","Microsoft YaHei","STHeiti SC",sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:210mm;height:297mm;
+    background:#fff;
+    margin:10mm auto;
+    padding:15mm 15mm 12mm;
+    display:flex;flex-direction:column;
+    position:relative;
+    box-shadow:0 2px 18px rgba(20,40,63,.12);
+    overflow:hidden;
+  }
+  .hd{display:flex;align-items:center;justify-content:space-between;
+      padding-bottom:5mm;border-bottom:.35mm solid var(--accent);}
+  .hd .logo{font-size:15.5pt;font-weight:600;letter-spacing:.2px;color:var(--ink);}
+  .hd .logo small{font-size:8.1pt;font-weight:400;color:var(--muted);margin-left:8px;letter-spacing:0;}
+  .hd .right{display:flex;align-items:center;gap:10px;font-size:8.7pt;color:var(--muted);}
+  .chip{background:var(--accent-soft);color:var(--accent);font-size:8.3pt;font-weight:600;
+        padding:2px 10px;letter-spacing:1px;}
+  .eyebrow{display:flex;justify-content:space-between;margin-top:9mm;
+           font-size:8.1pt;font-weight:600;color:var(--accent);letter-spacing:.6px;}
+  h1{font-size:30pt;font-weight:600;letter-spacing:-.3px;margin-top:4mm;line-height:1.15;}
+  .sub{font-size:13pt;font-weight:500;color:var(--accent);margin-top:2mm;}
+  .lead{font-size:10.4pt;margin-top:3mm;line-height:1.7;}
+  .body{font-size:10.4pt;margin-top:2.5mm;line-height:1.75;color:var(--ink);}
+  .body b{font-weight:600;}
+  .band{background:var(--ink);color:#fff;margin-top:6mm;padding:5mm 6mm;}
+  .band .t{font-size:10.8pt;font-weight:600;letter-spacing:.3px;}
+  .band p{font-size:9.4pt;color:#E9EFF5;margin-top:2mm;line-height:1.7;}
+  .sec{display:flex;align-items:center;gap:3mm;margin-top:8mm;font-size:12.1pt;font-weight:600;}
+  .sec::before{content:"";width:1mm;height:4.2mm;background:var(--accent);display:block;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm;margin-top:3mm;}
+  .item{padding:3.5mm 0 3mm;border-bottom:.25mm solid var(--rule);}
+  .item .num{font-size:8.6pt;font-weight:600;color:var(--accent);}
+  .item h3{font-size:11.3pt;font-weight:600;margin-top:1mm;}
+  .item p{font-size:9.6pt;line-height:1.72;margin-top:1.5mm;color:var(--ink);}
+  .boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:4mm;}
+  .box{background:var(--accent-soft);padding:4.5mm 4.5mm 5mm;}
+  .box h3{font-size:10.2pt;font-weight:600;}
+  .box p{font-size:9.2pt;line-height:1.7;margin-top:1.5mm;color:var(--ink);}
+  .stats{display:flex;gap:6mm;margin-top:4mm;}
+  .stat{flex:1;border:.3mm solid var(--accent-line);background:#fff;padding:4mm 5mm 4.5mm;}
+  .stat .k{font-size:8.6pt;color:var(--muted);}
+  .stat .v{font-size:26pt;font-weight:600;color:var(--accent);margin-top:1mm;letter-spacing:-.5px;}
+  .stat .v span{font-size:11pt;font-weight:500;margin-left:2px;}
+  .stat.alt{background:var(--accent-soft);border-color:var(--accent-soft);}
+  .fighead{display:flex;justify-content:space-between;align-items:center;margin-top:6mm;font-size:10pt;font-weight:600;}
+  .tag{font-size:8pt;font-weight:400;color:var(--accent);background:var(--accent-soft);padding:1.5px 9px;letter-spacing:.5px;}
+  .note{font-size:8.2pt;color:var(--muted);line-height:1.65;margin-top:2mm;}
+  table{width:100%;border-collapse:collapse;margin-top:2.5mm;font-size:9pt;}
+  th{background:var(--accent-soft);color:var(--ink);font-weight:600;text-align:left;
+     padding:2.4mm 3mm;font-size:9.2pt;}
+  td{padding:2.5mm 3mm;border-bottom:.25mm solid var(--rule);line-height:1.6;vertical-align:top;}
+  td:first-child{font-weight:600;width:22%;}
+  .foot{margin-top:auto;padding-top:4mm;border-top:.25mm solid var(--rule);
+        display:flex;flex-direction:column;gap:2mm;}
+  .nav{display:flex;font-size:8pt;color:var(--muted);}
+  .nav span{flex:1 1 0;position:relative;padding-top:2.5mm;}
+  .code{font-family:"SF Mono",Menlo,Consolas,"PingFang SC",monospace;font-size:7.9pt;line-height:1.62;color:var(--ink);background:var(--accent-soft);padding:3mm 4.5mm;margin-top:3mm;white-space:pre-wrap;word-break:break-word;}
+  table.fmt td:first-child{width:20%;}
+  .nav span.active{color:var(--accent);font-weight:600;}
+  .nav span.active::before{content:"";position:absolute;top:0;left:0;width:100%;height:.7mm;background:var(--accent);}
+  .meta{display:flex;justify-content:space-between;font-size:7.4pt;color:var(--muted);letter-spacing:.4px;}
+  .dense .sec{margin-top:5.5mm;}
+  .dense .lead{margin-top:3mm;}
+  .dense td{padding:2mm 3mm;}
+  .dense .item{padding:2.6mm 0 2.4mm;}
+  .dense .note{margin-top:1.6mm;}
+  .dense .stats{margin-top:3mm;}
+  table.p4 td,table.p4 th{padding:1.8mm 2.2mm;font-size:8.6pt;}
+  table.p4 td:first-child{width:auto;}
+  table.p4 .sm{font-size:7.4pt;color:var(--muted);font-weight:400;}
+  .crit{margin-top:4mm;padding:3.5mm 5mm;border-left:1mm solid var(--accent);background:var(--accent-soft);}
+  .crit .t{font-size:10.4pt;font-weight:600;}
+  .crit p{font-size:9.2pt;line-height:1.7;margin-top:1.2mm;}
+  .flow{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;row-gap:4mm;min-height:0;margin-top:4mm;}
+  .flow > .blk:first-child > :first-child{margin-top:0;}
+  .flow > .blk > .sec:first-child,.flow > .blk > .fighead:first-child,.flow > .blk > .band:first-child,.flow > .blk > .crit:first-child{margin-top:0;}
+  .charts{display:grid;grid-template-columns:1.3fr 1fr;gap:0 10mm;margin-top:3.5mm;}
+  .chart h4{font-size:9.6pt;font-weight:600;}
+  .stat .v span.dv{font-size:inherit;font-weight:inherit;margin:0;letter-spacing:inherit;color:inherit;}
+  .bars{display:flex;flex-direction:column;gap:1.5mm;margin-top:2.6mm;}
+  .chart .cap{font-size:8.2pt;color:var(--muted);line-height:1.65;margin-top:3.2mm;}
+  .bar{display:grid;grid-template-columns:25mm 1fr;align-items:center;column-gap:2.5mm;font-size:8.6pt;}
+  .bars.w .bar{grid-template-columns:9mm 1fr;}
+  .bar .lab{white-space:nowrap;color:var(--ink);}
+  .bar .track{display:flex;align-items:center;gap:1.6mm;height:3.4mm;border-left:.3mm solid var(--rule);}
+  .bar .fill{height:100%;min-width:.5mm;background:var(--accent);border-radius:0 1mm 1mm 0;}
+  .bar .val{font-size:8.2pt;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  table.q td:first-child{width:1%;white-space:nowrap;}
+  table.q td{padding:1.8mm 3mm;}
+  table.q th,table.ex th{padding:2mm 2.4mm;}
+  table.ex{table-layout:fixed;}
+  table.ex td,table.ex th{padding:1.5mm 2.4mm;font-size:8.5pt;line-height:1.55;}
+  table.ex td:first-child{width:auto;white-space:nowrap;}
+  table.ex th:last-child,table.ex td.pt{white-space:nowrap;text-align:right;}
+  table.ex td.pt{font-weight:600;}
+  table.p4{table-layout:fixed;}
+  table.p4 td{padding:1.6mm 2.2mm;}
+  table.p4 td .sm{line-height:1.45;display:inline-block;margin-top:.4mm;}
+  table.p4 td:first-child,table.p4 th:first-child{white-space:nowrap;}
+  @media print{
+    body{background:#fff;}
+    .page{margin:0;box-shadow:none;page-break-after:always;}
+    @page{size:A4;margin:0;}
+  }
+</style>
+</head>
+<body>
+
+<section class="page dense">
+  <header class="hd">
+    <div class="logo">BENYOND.AI<small>本衍极智</small></div>
+    <div class="right"><span>GDPval-Plus</span><span class="chip">OTS</span></div>
+  </header>
+
+  <div class="eyebrow"><span>PRODUCT OVERVIEW &nbsp;/&nbsp; v1.0</span><span>01</span></div>
+
+  <h1>GDPval-Plus</h1>
+  <div class="sub">高难度职业工作任务集</div>
+
+  <div class="flow">
+  <div class="blk">
+  <div class="lead">提升 Agent 在真实、高价值工作场景中的实际交付能力——能读懂材料、选对作业框架、做出有业务约束的专业判断，并产出可直接使用的成果。</div>
+
+  <p class="body">每道任务是一份真实职业工作的完整交付：需求方口吻的任务提示，只写目标、范围与交付物；平均 <b><span class="dv" data-k="files">320</span> 份</b>参考文件；一套平均 <b><span class="dv" data-k="pos">51</span> 条正向判据 + <span class="dv" data-k="neg">5</span> 条负向罚则</b>的评分标准，把完成标准写成逐条可核验的事实。</p>
+  </div>
+
+  <div class="blk">
+  <div class="band">
+    <div class="t">真实职业工作流 · 多文件交付 · 逐条可判分</div>
+    <p>任务取自财务与税务、公共数据与环境、采购与供应链、企业与行政、医药与统计、工程与制造等行业的真实工作交接。每条判据锚定一个可客观验证的事实，带期望值与容差，买方可以逐条复核每一分的来源。</p>
+  </div>
+  </div>
+
+  <div class="blk">
+  <div class="sec">面向 RL 训练与评测的核心价值</div>
+  <div class="grid2">
+    <div class="item">
+      <div class="num">01</div>
+      <h3>前沿模型级挑战</h3>
+      <p>已实测样例中，前沿模型多数低于 60 分；最难样例上 GPT-6 astra 仅 15.6 分，Claude Opus 5.5 也仅 18.1 分。</p>
+    </div>
+    <div class="item">
+      <div class="num">02</div>
+      <h3>多文件信息整合</h3>
+      <p>每题平均 <span class="dv" data-k="files">320</span> 份参考文件，核心与参考文件并存，贴近真实工作；模型需要定位出处、核对口径并保持一致。</p>
+    </div>
+    <div class="item">
+      <div class="num">03</div>
+      <h3>逐条可判分</h3>
+      <p>每条判据只检查一个方面，带期望值、容差与维度权重；负向罚则单列，编造数据、把可算的数值声明为不可用都会扣分。</p>
+    </div>
+    <div class="item">
+      <div class="num">04</div>
+      <h3>原生格式交付</h3>
+      <p>Harbor 格式任务包，交付物为 xlsx / docx 等真实工作文件；题面、参考文件、评分标准与判分器随包交付，格式见第 5 页。</p>
+    </div>
+  </div>
+  </div>
+
+  <div class="blk">
+  <div class="sec">主要应用：RL 训练与能力验证</div>
+  <div class="boxes">
+    <div class="box">
+      <h3>职业工作 Agent 强化学习</h3>
+      <p>以文件级交付与逐条判据为奖励，训练规划、工具使用与结果修正。</p>
+    </div>
+    <div class="box">
+      <h3>模型与 Agent 能力评测</h3>
+      <p>比较完整任务得分、指令遵循率与跨文件一致性。</p>
+    </div>
+    <div class="box">
+      <h3>按行业与能力专项训练</h3>
+      <p>按行业与能力标签选题，强化特定工作场景中的能力。</p>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <footer class="foot">
+    <div class="nav">
+      <span class="active">纵览</span><span>相对原版 GDPval 的加强</span><span>数据质量</span><span>国内外前沿模型表现</span><span>交付格式</span>
+    </div>
+    <div class="meta"><span>OTS AGENT TRAINING DATA &nbsp;/&nbsp; 2026.11</span><span>01 / 05</span></div>
+  </footer>
+</section>
+
+<section class="page dense">
+  <header class="hd">
+    <div class="logo">BENYOND.AI<small>本衍极智</small></div>
+    <div class="right"><span>GDPval-Plus</span><span class="chip">OTS</span></div>
+  </header>
+
+  <div class="eyebrow"><span>ENHANCEMENTS OVER GDPVAL</span><span>02</span></div>
+
+  <h1>相对原版 GDPval 的加强</h1>
+
+  <div class="flow">
+  <div class="blk">
+  <p class="lead">GDPval-Plus 沿用 GDPval 的任务单位：一份真实职业工作的完整交付，并在难度标定、工作环境、评分标准与判分方式四个方面做了加强。</p>
+  </div>
+
+  <div class="blk">
+  <div class="sec">关键指标</div>
+  <div class="stats">
+    <div class="stat">
+      <div class="k">入选门槛：SOTA 模型均分</div>
+      <div class="v">&lt;60</div>
+    </div>
+    <div class="stat alt">
+      <div class="k">每题参考文件（均值）</div>
+      <div class="v"><span class="dv" data-k="files">320</span><span>份</span></div>
+    </div>
+    <div class="stat">
+      <div class="k">每题判据（均值）</div>
+      <div class="v"><span class="dv" data-k="pos">51</span><span>条 + <span class="dv" data-k="neg">5</span> 罚则</span></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="blk">
+  <div class="sec">逐项对比</div>
+  <table>
+    <tr><th>维度</th><th>原版 GDPval</th><th>GDPval-Plus</th></tr>
+    <tr><td>难度标定</td><td>以专家成果为参照报告胜率，不按模型表现筛题</td><td>每题经国内外 SOTA 模型多次实测，SOTA 模型均分低于 60 才入选，实测分数见第 4 页</td></tr>
+    <tr><td>工作环境</td><td>附与任务直接相关的参考文件</td><td>平均 <span class="dv" data-k="files">320</span> 份文件的完整工作目录，相关与相似文件并存</td></tr>
+    <tr><td>评分标准</td><td>以专家盲评成对比较为主</td><td>平均 <span class="dv" data-k="pos">51</span> 条逐条判据 + <span class="dv" data-k="neg">5</span> 条罚则，带期望值、容差、维度与权重</td></tr>
+    <tr><td>判分方式</td><td>需行业专家人工评审</td><td>LLM judge 按判据逐条判分，每条附证据，可重复运行</td></tr>
+    <tr><td>难度证据</td><td>公布总体胜率</td><td>每题附多模型实测得分、交互轮数、用时与逐条判分记录</td></tr>
+  </table>
+  <p class="note">原版 GDPval 指 OpenAI 于 2025 年发布的职业工作评测集，以行业专家对模型成果与专家成果的盲评比较为主要评估方式。</p>
+  </div>
+
+  <div class="blk">
+  <!-- p2-rubric:start -->
+  <div class="sec">评分标准构成</div>
+  <div class="charts">
+    <div class="chart"><h4>各评分维度的分值占比</h4><div class="bars"><div class="bar" title="数据准确性：466 分，占 62.9%"><span class="lab">数据准确性</span><span class="track"><span class="fill" style="width:80.0%"></span><span class="val">62.9%</span></span></div><div class="bar" title="事实性无幻觉：103 分，占 13.9%"><span class="lab">事实性无幻觉</span><span class="track"><span class="fill" style="width:17.7%"></span><span class="val">13.9%</span></span></div><div class="bar" title="内容质量与深度：89 分，占 12.0%"><span class="lab">内容质量与深度</span><span class="track"><span class="fill" style="width:15.3%"></span><span class="val">12.0%</span></span></div><div class="bar" title="专业规范：26 分，占 3.5%"><span class="lab">专业规范</span><span class="track"><span class="fill" style="width:4.5%"></span><span class="val">3.5%</span></span></div><div class="bar" title="指令遵循：21 分，占 2.8%"><span class="lab">指令遵循</span><span class="track"><span class="fill" style="width:3.6%"></span><span class="val">2.8%</span></span></div><div class="bar" title="结构与组织：14 分，占 1.9%"><span class="lab">结构与组织</span><span class="track"><span class="fill" style="width:2.4%"></span><span class="val">1.9%</span></span></div><div class="bar" title="一致性与文件操作：12 分，占 1.6%"><span class="lab">一致性与文件操作</span><span class="track"><span class="fill" style="width:2.1%"></span><span class="val">1.6%</span></span></div><div class="bar" title="格式与呈现：10 分，占 1.3%"><span class="lab">格式与呈现</span><span class="track"><span class="fill" style="width:1.7%"></span><span class="val">1.3%</span></span></div></div></div>
+    <div class="chart"><h4>判据按分值的条数</h4><div class="bars w"><div class="bar" title="5 分的判据 55 条"><span class="lab">5 分</span><span class="track"><span class="fill" style="width:59.5%"></span><span class="val">55 条</span></span></div><div class="bar" title="4 分的判据 56 条"><span class="lab">4 分</span><span class="track"><span class="fill" style="width:60.5%"></span><span class="val">56 条</span></span></div><div class="bar" title="3 分的判据 74 条"><span class="lab">3 分</span><span class="track"><span class="fill" style="width:80.0%"></span><span class="val">74 条</span></span></div><div class="bar" title="2 分的判据 2 条"><span class="lab">2 分</span><span class="track"><span class="fill" style="width:2.2%"></span><span class="val">2 条</span></span></div><div class="bar" title="1 分的判据 16 条"><span class="lab">1 分</span><span class="track"><span class="fill" style="width:17.3%"></span><span class="val">16 条</span></span></div></div>
+      <p class="cap">4 道样例合计 203 条正向判据、741 分。分值集中在可核验的数据与事实上：3–5 分的核心判据 185 条，占 91%；格式类判据多为 1 分。</p></div>
+  </div>
+  <!-- p2-rubric:end -->
+  </div>
+  </div>
+
+  <footer class="foot">
+    <div class="nav">
+      <span>纵览</span><span class="active">相对原版 GDPval 的加强</span><span>数据质量</span><span>国内外前沿模型表现</span><span>交付格式</span>
+    </div>
+    <div class="meta"><span>OTS AGENT TRAINING DATA &nbsp;/&nbsp; 2026.11</span><span>02 / 05</span></div>
+  </footer>
+</section>
+
+<section class="page dense">
+  <header class="hd">
+    <div class="logo">BENYOND.AI<small>本衍极智</small></div>
+    <div class="right"><span>GDPval-Plus</span><span class="chip">OTS</span></div>
+  </header>
+
+  <div class="eyebrow"><span>DATA QUALITY</span><span>03</span></div>
+
+  <h1>数据质量</h1>
+
+  <div class="flow">
+  <div class="blk">
+  <p class="lead">随题交付任务提示、参考文件、交付物规格与评分标准，每一项都可独立复核。</p>
+  </div>
+
+  <div class="blk">
+  <div class="sec">01 任务来自专家的真实工作需求</div>
+  <p class="body">每道任务对应一个真实职业场景和一份真实交付：需求方是谁、要解决什么问题、结果交给谁用，都来自从业者的实际工作。参考文件取自公开数据源中的真实文档，关键数值与条款都能在文件中查到，不由模型编写。</p>
+  </div>
+
+  <div class="blk">
+  <div class="sec">02 题面写清交付与需求，限制条件保证唯一可解</div>
+  <p class="body">任务提示写明要交的每个文件、它的用途和表结构，以及任务目标与范围。时点、范围、版本等限制条件由需求方给定，与工作区文件一起确定唯一正确的结果。提示不写步骤与方法，也不暗示答案。</p>
+  </div>
+
+  <div class="blk">
+  <div class="sec">03 rubric 全面、客观、严格，逐项审查</div>
+  <table class="q">
+    <tr><th>要求</th><th>做法</th></tr>
+    <tr><td>全面</td><td>平均 <span class="dv" data-k="pos">51</span> 条判据，覆盖指令遵循、内容质量与深度、数据准确性、事实性无幻觉、结构与组织、格式与呈现、一致性与文件操作、专业规范八个维度；主要结果分层设项，部分完成也能得分。</td></tr>
+    <tr><td>客观</td><td>每条判据是一个可客观验证的事实，带期望值与容差，不含“整体风格”“美观程度”等主观表述。</td></tr>
+    <tr><td>严格</td><td>一条只查一件事；核心事实 3–5 分，格式类 1 分；负向罚则单列，编造数据、把可计算的数值说成不可得、改动输入文件都会扣分。</td></tr>
+    <tr><td>真实反映模型水平</td><td>分值集中在决定结果的关键数值与结论上，不同模型之间分数拉得开；国内外 SOTA 模型的实测分数见第 4 页。</td></tr>
+    <tr><td>逐项审查</td><td>每条判据都按工作区文件重算一遍期望值；有错的条目改正后，按新的 rubric 重判全部试跑。</td></tr>
+  </table>
+  </div>
+
+  <div class="blk">
+  <div class="fighead"><span>判据示例 ｜ 节选自样例 H-02 明尼苏达器械供应基座与本地备选</span><span class="tag">原文为英文，此处为中译</span></div>
+  <table class="ex">
+    <colgroup><col style="width:19mm"><col style="width:66mm"><col style="width:83mm"><col style="width:12mm"></colgroup>
+    <tr><th>维度</th><th>判据</th><th>期望值 / 核验方式</th><th>分值</th></tr>
+    <tr><td>数据准确性</td><td>州级就业取 QCEW 州级汇总行，不按县相加</td><td>19,140 人；县级行相加得 17,383，判不合格</td><td class="pt">+5</td></tr>
+    <tr><td>专业规范</td><td>CBP 就业数带上官方噪声标记</td><td>20,222 人旁标注噪声标记 G</td><td class="pt">+3</td></tr>
+    <tr><td>格式与呈现</td><td>按指定文件名交两份工作簿，器械字段分列</td><td>两个 xlsx 均可打开，代码等字段分列，日期 ISO 格式</td><td class="pt">+1</td></tr>
+    <tr><td>罚则</td><td>把可算出的指标说成拿不到，如县级就业</td><td>核验：县级披露数、1,888 人、107.0% 工资比都已给出</td><td class="pt">−2</td></tr>
+  </table>
+  </div>
+  </div>
+
+  <footer class="foot">
+    <div class="nav">
+      <span>纵览</span><span>相对原版 GDPval 的加强</span><span class="active">数据质量</span><span>国内外前沿模型表现</span><span>交付格式</span>
+    </div>
+    <div class="meta"><span>OTS AGENT TRAINING DATA &nbsp;/&nbsp; 2026.11</span><span>03 / 05</span></div>
+  </footer>
+</section>
+
+<section class="page dense">
+  <header class="hd">
+    <div class="logo">BENYOND.AI<small>本衍极智</small></div>
+    <div class="right"><span>GDPval-Plus</span><span class="chip">OTS</span></div>
+  </header>
+
+  <div class="eyebrow"><span>FRONTIER MODEL EVALUATION</span><span>04</span></div>
+
+  <h1>国内外前沿模型表现</h1>
+
+  <div class="flow">
+  <div class="blk">
+  <div class="sec">模型评测</div>
+  <p class="body">评测模型为国内 SOTA 模型 DeepSeek V4.1 与国外 SOTA 模型 GPT-6 astra、Claude Opus 5.5，判分由 Claude Opus 5.5 作为 LLM judge 按 rubric 逐条完成。每个模型对每道样例独立试做 3 次（pass@3），报告 3 次的平均分（满分 100），以及 3 次合起来做到的判据分值占比（并集得分率），以减少单次试做的随机性。表 01 每格依次为平均分、并集得分率，以及单次试做的平均交互轮数与用时。</p>
+  <p class="body">4 道样例上，各模型平均得分（满分 100）为 Claude Opus 5.5（48.7） &gt; GPT-6 astra（42.8） &gt; DeepSeek V4.1（36.7），顺序与三者的公认能力一致，说明这套题能区分不同能力的模型。国外 SOTA 模型同样被难住：GPT-6 astra 在 4 / 4 道上平均分低于 60，最低一道仅 15.6 分；Claude Opus 5.5 在 3 / 4 道上平均分低于 60，最低一道仅 18.1 分。</p>
+  </div>
+
+  <div class="blk">
+  <div class="fighead"><span>表 01 ｜ 样例实测</span></div>
+  <table class="p4">
+    <colgroup><col style="width:12mm"><col style="width:60mm"><col style="width:36mm"><col style="width:36mm"><col style="width:36mm"></colgroup>
+    <tr><th>样例</th><th>题目</th><th>DeepSeek V4.1<br><span class="sm">国内</span></th><th>GPT-6 astra<br><span class="sm">国外</span></th><th>Claude Opus 5.5<br><span class="sm">国外</span></th></tr>
+    <tr><td>H-01</td><td>中国癌症长期死亡与城乡差异简报</td><td><b>13.8</b><br><span class="sm">并集 22%<br>285 轮 · 51 分钟</span></td><td><b>15.6</b><br><span class="sm">并集 25%<br>108 轮 · 63 分钟</span></td><td><b>18.1</b><br><span class="sm">并集 28%<br>197 轮 · 75 分钟</span></td></tr><tr><td>H-02</td><td>明尼苏达器械供应基座与本地备选</td><td><b>40.8</b><br><span class="sm">并集 61%<br>216 轮 · 56 分钟</span></td><td><b>51.0</b><br><span class="sm">并集 55%<br>51 轮 · 22 分钟</span></td><td><b>58.2</b><br><span class="sm">并集 64%<br>96 轮 · 37 分钟</span></td></tr><tr><td>H-03</td><td>美国州级大气污染物排放趋势筛查</td><td><b>47.6</b><br><span class="sm">并集 50%<br>216 轮 · 62 分钟</span></td><td><b>49.0</b><br><span class="sm">并集 51%<br>40 轮 · 26 分钟</span></td><td><b>48.4</b><br><span class="sm">并集 51%<br>101 轮 · 56 分钟</span></td></tr><tr><td>H-04</td><td>GitLab Verify 团队调整的权限变更申请</td><td><b>44.6</b><br><span class="sm">并集 60%<br>153 轮 · 41 分钟</span></td><td><b>55.4</b><br><span class="sm">并集 73%<br>30 轮 · 17 分钟</span></td><td><b>70.1</b><br><span class="sm">并集 80%<br>128 轮 · 72 分钟</span></td></tr>
+  </table>
+  </div>
+
+  <div class="blk">
+  <div class="sec">题目难在哪里</div>
+  <div class="boxes">
+    <div class="box">
+      <h3>多文件交叉引用</h3>
+      <p>关键数值分散在数十到数百份文件中，选错文件整段结论偏离。</p>
+    </div>
+    <div class="box">
+      <h3>精细化数值计算</h3>
+      <p>结果要经取数、换算、汇总与舍入多步算出，一步出错，下游判据连锁失分。</p>
+    </div>
+    <div class="box">
+      <h3>完整交付</h3>
+      <p>结论按行业规范组织证据、说明理由，像从业者一样取舍。</p>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <footer class="foot">
+    <div class="nav">
+      <span>纵览</span><span>相对原版 GDPval 的加强</span><span>数据质量</span><span class="active">国内外前沿模型表现</span><span>交付格式</span>
+    </div>
+    <div class="meta"><span>OTS AGENT TRAINING DATA &nbsp;/&nbsp; 2026.11</span><span>04 / 05</span></div>
+  </footer>
+</section>
+
+<section class="page dense">
+  <header class="hd">
+    <div class="logo">BENYOND.AI<small>本衍极智</small></div>
+    <div class="right"><span>GDPval-Plus</span><span class="chip">OTS</span></div>
+  </header>
+
+  <div class="eyebrow"><span>DELIVERY FORMAT</span><span>05</span></div>
+
+  <h1>交付格式</h1>
+
+  <div class="flow">
+  <div class="blk">
+  <p class="lead">每道任务是一个标准 Harbor 任务包：任务提示、全部参考文件、运行环境、评分标准与判分器随包交付，用 harbor run 即可完成作答与判分。</p>
+  </div>
+
+  <div class="blk">
+  <div class="sec">任务包结构</div>
+  <pre class="code">tasks/&lt;任务&gt;/
+├─ instruction.md   任务提示（模型看到的原文）
+├─ task.toml        Harbor 配置与元数据
+├─ rubric.json      评分标准
+├─ environment/     Dockerfile（Ubuntu 22.04、Python 3.10、LibreOffice 7.3）与 workspace/（全部参考文件）
+├─ tests/           一键判分 test.sh 与判分器
+└─ results/         实测记录：逐次得分与逐条判定</pre>
+  </div>
+
+  <div class="blk">
+  <div class="sec">task.toml 元数据</div>
+  <table class="fmt">
+    <tr><th>项目</th><th>内容</th></tr>
+    <tr><td>行业与职业</td><td>sector、occupation（O*NET-SOC 编码）</td></tr>
+    <tr><td>交付物与规模</td><td>交付文件名、参考文件数量与体量、判据与罚则条数</td></tr>
+    <tr><td>标记与网络</td><td>multimodal、web_search_required；作答只放行模型 API，判分可联网</td></tr>
+    <tr><td>判分参数</td><td>JUDGE_BASE_URL、JUDGE_API_KEY 必填；JUDGE_MODEL（默认 Claude Opus 5.5）等有默认值</td></tr>
+  </table>
+  </div>
+
+  <div class="blk">
+  <div class="sec">rubric.json 示例与判分</div>
+  <pre class="code">{ "id": "P34", "type": "positive", "weight": 3,
+  "dimension": "data_accuracy", "method": "llm_judge",
+  "deliverable": "mn_capacity_context.xlsx",
+  "description": "Value added for MN NAICS 3391, 2022, in $1,000 units.",
+  "expected": "3,573,803 ($1,000).",
+  "verify": "The value-added cell must be 3,573,803.",
+  "evidence_files": ["census_economic_census_2022/EC2231BASIC.zip"] }</pre>
+  <p class="note">节选自 H-02。weight &gt; 0 为正向判据、&lt; 0 为罚则；evidence_files 为该条依据的参考文件。判分：tests/test.sh 由 LLM judge 逐条核对并给出证据，得分 = max(0, 正向得分 − 罚则扣分) ÷ 正向满分，写入 reward.txt（0–1）；运行 harbor run -p tasks -a &lt;agent&gt; -m &lt;model&gt;。</p>
+  </div>
+  </div>
+
+  <footer class="foot">
+    <div class="nav">
+      <span>纵览</span><span>相对原版 GDPval 的加强</span><span>数据质量</span><span>国内外前沿模型表现</span><span class="active">交付格式</span>
+    </div>
+    <div class="meta"><span>OTS AGENT TRAINING DATA &nbsp;/&nbsp; 2026.11</span><span>05 / 05</span></div>
+  </footer>
+</section>
+
+
+</body>
+</html>
